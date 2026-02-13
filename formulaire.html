@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outil d'auto-positionnement - Famille Actionnaire</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .introduction, .conclusion {
+            background-color: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .form-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .description {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        td:first-child {
+            text-align: left;
+            font-weight: normal;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .radio-group label:hover, .checkbox-group label:hover {
+            background-color: #f8f9fa;
+            padding-left: 5px;
+            transition: all 0.2s;
+        }
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        #submitEmailBtn {
+            background-color: #3498db;
+            color: white;
+        }
+        #submitEmailBtn:hover {
+            background-color: #2980b9;
+        }
+        #downloadPdfBtn {
+            background-color: #27ae60;
+            color: white;
+        }
+        #downloadPdfBtn:hover {
+            background-color: #229954;
+        }
+        button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .required {
+            color: #e74c3c;
+        }
+        .info-box {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .success-message {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .button-help {
+            text-align: center;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Outil d'auto-positionnement</h1>
+    <p style="text-align: center; color: #7f8c8d; font-style: italic;">Gouvernance familiale et actionnariale</p>
+
+    <div class="introduction">
+        <p><strong>Cher membre de notre famille,</strong></p>
+        <p>Cet outil est un guide pour vous aider à réfléchir à la manière dont vous souhaitez et pouvez contribuer à notre projet familial et entrepreneurial. Il n'y a ni bonnes ni mauvaises réponses. L'objectif est simplement de mieux vous connaître et de comprendre vos aspirations.</p>
+        <p>Votre point de vue est essentiel pour construire ensemble l'avenir de notre famille et de notre entreprise. Merci de prendre quelques minutes pour le remplir en toute sincérité.</p>
+    </div>
+
+    <div class="info-box">
+        <strong>Confidentialité :</strong> Vos réponses individuelles seront traitées de manière confidentielle par le tiers de confiance désigné. Seule une synthèse anonyme et agrégée sera partagée avec l'ensemble de la famille.
+    </div>
+
+    <div class="info-box" style="background-color: #e8f5e9; border-left: 5px solid #4caf50;">
+        <strong>📧 Envoi des réponses :</strong> Lorsque vous cliquez sur "Envoyer par Email", vos réponses seront envoyées simultanément à :
+        <ul style="margin: 10px 0 0 20px;">
+            <li>Votre propre adresse email (pour votre archivage personnel)</li>
+            <li>L'adresse du tiers de confiance que vous indiquerez ci-dessous</li>
+        </ul>
+    </div>
+
+    <div class="form-section" style="background-color: #fff8e1; border: 2px solid #ffc107;">
+        <h3 style="margin-top: 0; color: #f57c00;">⚙️ Configuration de l'envoi</h3>
+        <div class="form-group">
+            <label>Adresse email du tiers de confiance <span class="required">*</span></label>
+            <input type="email" id="email_tiers" placeholder="exemple@famille.fr" required>
+            <p class="description">Indiquez l'adresse email de la personne ou du conseil qui centralisera les réponses de la famille.</p>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        <h3>✓ Merci !</h3>
+        <p>Vos réponses ont été envoyées avec succès par email.</p>
+        <p>Elles seront traitées de manière confidentielle par le tiers de confiance désigné. Vous serez tenu(e) informé(e) des prochaines étapes.</p>
+    </div>
+
+    <div class="error-message" id="errorMessage">
+        <h3>⚠ Erreur</h3>
+        <p>Une erreur s'est produite lors de l'envoi de vos réponses. Veuillez réessayer ou utiliser le bouton "Télécharger en PDF" pour sauvegarder vos réponses.</p>
+    </div>
+
+    <div class="loading" id="loadingMessage">
+        <div class="spinner"></div>
+        <p>Envoi en cours...</p>
+    </div>
+
+    <form id="selfAssessmentForm">
+
+        <!-- Informations personnelles -->
+        <div class="form-section">
+            <h2>Informations</h2>
+            <div class="form-group">
+                <label>Prénom et Nom <span class="required">*</span></label>
+                <input type="text" name="nom_prenom" id="nom_prenom" required>
+            </div>
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" name="email" id="email" required>
+            </div>
+        </div>
+
+        <!-- Partie 1 : Centres d'intérêt -->
+        <div class="form-section">
+            <h2>Partie 1 — Vos centres d'intérêt</h2>
+            <p>Où se porte naturellement votre curiosité ? Pour chaque domaine, indiquez votre niveau d'intérêt sur une échelle de 1 (très faible) à 5 (très fort).</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">Domaine</th>
+                        <th>1</th>
+                        <th>2</th>
+                        <th>3</th>
+                        <th>4</th>
+                        <th>5</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>La Stratégie</strong><br>
+                            <span class="description">(Penser le futur, les grandes orientations, les nouveaux projets)</span>
+                        </td>
+                        <td><input type="radio" name="interet_strategie" value="1" required></td>
+                        <td><input type="radio" name="interet_strategie" value="2"></td>
+                        <td><input type="radio" name="interet_strategie" value="3"></td>
+                        <td><input type="radio" name="interet_strategie" value="4"></td>
+                        <td><input type="radio" name="interet_strategie" value="5"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>L'Opérationnel</strong><br>
+                            <span class="description">(Le fonctionnement quotidien, la gestion des équipes, les projets concrets)</span>
+                        </td>
+                        <td><input type="radio" name="interet_operationnel" value="1" required></td>
+                        <td><input type="radio" name="interet_operationnel" value="2"></td>
+                        <td><input type="radio" name="interet_operationnel" value="3"></td>
+                        <td><input type="radio" name="interet_operationnel" value="4"></td>
+                        <td><input type="radio" name="interet_operationnel" value="5"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Le Contrôle</strong><br>
+                            <span class="description">(Suivre les résultats, s'assurer du respect des règles, analyser les finances)</span>
+                        </td>
+                        <td><input type="radio" name="interet_controle" value="1" required></td>
+                        <td><input type="radio" name="interet_controle" value="2"></td>
+                        <td><input type="radio" name="interet_controle" value="3"></td>
+                        <td><input type="radio" name="interet_controle" value="4"></td>
+                        <td><input type="radio" name="interet_controle" value="5"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>La Transmission</strong><br>
+                            <span class="description">(Préparer l'avenir, former les nouvelles générations, partager l'histoire familiale)</span>
+                        </td>
+                        <td><input type="radio" name="interet_transmission" value="1" required></td>
+                        <td><input type="radio" name="interet_transmission" value="2"></td>
+                        <td><input type="radio" name="interet_transmission" value="3"></td>
+                        <td><input type="radio" name="interet_transmission" value="4"></td>
+                        <td><input type="radio" name="interet_transmission" value="5"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>La Représentation</strong><br>
+                            <span class="description">(Être un ambassadeur de la famille, maintenir les liens, animer la communauté familiale)</span>
+                        </td>
+                        <td><input type="radio" name="interet_representation" value="1" required></td>
+                        <td><input type="radio" name="interet_representation" value="2"></td>
+                        <td><input type="radio" name="interet_representation" value="3"></td>
+                        <td><input type="radio" name="interet_representation" value="4"></td>
+                        <td><input type="radio" name="interet_representation" value="5"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Partie 2 : Compétences -->
+        <div class="form-section">
+            <h2>Partie 2 — Vos compétences mobilisables</h2>
+            <p>Quels que soient votre parcours et votre expérience (professionnelle ou personnelle), où situez-vous vos principaux atouts ?</p>
+            
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">Finance & Gestion</label>
+                <span class="description">(Analyse de bilans, budgets, investissements...)</span>
+                <label><input type="radio" name="comp_finance" value="Forte" required> Ma compétence est forte</label>
+                <label><input type="radio" name="comp_finance" value="Utile"> Ma compétence est utile</label>
+                <label><input type="radio" name="comp_finance" value="Faible"> Ma compétence est faible</label>
+                <label><input type="radio" name="comp_finance" value="Aucune"> Je n'ai pas de compétence dans ce domaine</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">Management & Organisation</label>
+                <span class="description">(Gestion d'équipe, de projet, amélioration des processus...)</span>
+                <label><input type="radio" name="comp_management" value="Forte" required> Ma compétence est forte</label>
+                <label><input type="radio" name="comp_management" value="Utile"> Ma compétence est utile</label>
+                <label><input type="radio" name="comp_management" value="Faible"> Ma compétence est faible</label>
+                <label><input type="radio" name="comp_management" value="Aucune"> Je n'ai pas de compétence dans ce domaine</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">Gouvernance & Droit</label>
+                <span class="description">(Règles, animation de comités, aspects juridiques...)</span>
+                <label><input type="radio" name="comp_gouvernance" value="Forte" required> Ma compétence est forte</label>
+                <label><input type="radio" name="comp_gouvernance" value="Utile"> Ma compétence est utile</label>
+                <label><input type="radio" name="comp_gouvernance" value="Faible"> Ma compétence est faible</label>
+                <label><input type="radio" name="comp_gouvernance" value="Aucune"> Je n'ai pas de compétence dans ce domaine</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">Relationnel & Communication</label>
+                <span class="description">(Négociation, médiation, prise de parole, animation de groupe...)</span>
+                <label><input type="radio" name="comp_relationnel" value="Forte" required> Ma compétence est forte</label>
+                <label><input type="radio" name="comp_relationnel" value="Utile"> Ma compétence est utile</label>
+                <label><input type="radio" name="comp_relationnel" value="Faible"> Ma compétence est faible</label>
+                <label><input type="radio" name="comp_relationnel" value="Aucune"> Je n'ai pas de compétence dans ce domaine</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">Expertise de notre secteur</label>
+                <span class="description">(Connaissance technique, du marché, des clients...)</span>
+                <label><input type="radio" name="comp_sectorielle" value="Forte" required> Ma compétence est forte</label>
+                <label><input type="radio" name="comp_sectorielle" value="Utile"> Ma compétence est utile</label>
+                <label><input type="radio" name="comp_sectorielle" value="Faible"> Ma compétence est faible</label>
+                <label><input type="radio" name="comp_sectorielle" value="Aucune"> Je n'ai pas de compétence dans ce domaine</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">Innovation & Nouvelles technologies</label>
+                <span class="description">(Idées nouvelles, créativité, compétences numériques...)</span>
+                <label><input type="radio" name="comp_innovation" value="Forte" required> Ma compétence est forte</label>
+                <label><input type="radio" name="comp_innovation" value="Utile"> Ma compétence est utile</label>
+                <label><input type="radio" name="comp_innovation" value="Faible"> Ma compétence est faible</label>
+                <label><input type="radio" name="comp_innovation" value="Aucune"> Je n'ai pas de compétence dans ce domaine</label>
+            </div>
+        </div>
+
+        <!-- Partie 3 : Disponibilité -->
+        <div class="form-section">
+            <h2>Partie 3 — Votre disponibilité réelle</h2>
+            <p>Soyons réalistes. Le temps et l'énergie sont précieux. Comment évaluez-vous votre disponibilité actuelle ?</p>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">1. Quel temps pourriez-vous consacrer à un rôle actif (réunions, préparation, etc.) ?</label>
+                <label><input type="radio" name="dispo_temps" value="Quelques heures par an" required> Quelques heures par an (ex: pour l'Assemblée Générale)</label>
+                <label><input type="radio" name="dispo_temps" value="1 à 2 jours par an"> 1 à 2 jours par an</label>
+                <label><input type="radio" name="dispo_temps" value="Environ 5 jours par an"> Environ 5 jours par an (ex: pour un comité)</label>
+                <label><input type="radio" name="dispo_temps" value="Plus de 10 jours par an"> Plus de 10 jours par an (ex: pour un rôle d'administrateur)</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">2. Sur quel horizon de temps vous projetez-vous dans cet engagement ?</label>
+                <label><input type="radio" name="dispo_horizon" value="Court terme (1-2 ans)" required> À court terme (pour les 1-2 prochaines années)</label>
+                <label><input type="radio" name="dispo_horizon" value="Moyen terme (3-5 ans)"> À moyen terme (pour les 3-5 prochaines années)</label>
+                <label><input type="radio" name="dispo_horizon" value="Long terme (plus de 5 ans)"> À long terme (plus de 5 ans)</label>
+            </div>
+
+            <div class="form-group radio-group">
+                <label style="font-weight: bold;">3. Quelle place cet engagement prendrait-il dans vos priorités personnelles actuelles ?</label>
+                <label><input type="radio" name="dispo_priorite" value="Priorité secondaire" required> Une priorité secondaire</label>
+                <label><input type="radio" name="dispo_priorite" value="Priorité importante"> Une priorité importante, mais après ma carrière et ma famille proche</label>
+                <label><input type="radio" name="dispo_priorite" value="Priorité majeure"> Une priorité majeure dans ma vie</label>
+            </div>
+        </div>
+
+        <!-- Partie 4 : Type d'implication -->
+        <div class="form-section">
+            <h2>Partie 4 — Le type d'implication qui vous correspondrait</h2>
+            <p>En tenant compte de vos réponses, quel(s) type(s) de rôle(s) vous attirerai(en)t le plus aujourd'hui ? <strong>(Plusieurs choix possibles)</strong></p>
+            <div class="form-group checkbox-group">
+                <label><input type="checkbox" name="role[]" value="Actionnaire informé et engagé"> <strong>Actionnaire informé et engagé</strong> : Suivre activement les informations, participer aux assemblées générales et poser des questions pertinentes.</label>
+                <label><input type="checkbox" name="role[]" value="Membre d'un comité familial ou actionnarial"> <strong>Membre d'un comité familial ou actionnarial</strong> : Contribuer sur un sujet spécifique (ex: transmission, philanthropie, investissements) au sein d'un groupe de travail.</label>
+                <label><input type="checkbox" name="role[]" value="Administrateur / Membre du Conseil de Surveillance"> <strong>Administrateur / Membre du Conseil de Surveillance</strong> : Participer activement à la surveillance et aux grandes décisions stratégiques de l'entreprise.</label>
+                <label><input type="checkbox" name="role[]" value="Soutien ponctuel"> <strong>Soutien ponctuel</strong> : Mettre à disposition une expertise spécifique pour un projet ou une mission à durée limitée.</label>
+                <label><input type="checkbox" name="role[]" value="Mentor ou formateur"> <strong>Mentor ou formateur</strong> : Accompagner un membre plus jeune de la famille dans sa découverte de l'entreprise et de la gouvernance.</label>
+                <label><input type="checkbox" name="role[]" value="Futur dirigeant potentiel"> <strong>Futur dirigeant potentiel</strong> : S'engager dans un parcours de développement pour envisager, à terme, un rôle opérationnel dans l'entreprise.</label>
+                <label><input type="checkbox" name="role[]" value="Animateur de la vie familiale"> <strong>Animateur de la vie familiale</strong> : Organiser des événements pour renforcer les liens et la cohésion entre les membres de la famille.</label>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <h3>Conclusion</h3>
+            <p>Merci d'avoir pris ce temps de réflexion.</p>
+            <p>Il est important de rappeler qu'il n'existe pas de "bon" ou de "mauvais" profil. Une famille actionnaire a besoin de toutes les formes d'engagement pour être forte et pérenne : des administrateurs compétents, des actionnaires vigilants, des mentors pour la jeune génération et des ambassadeurs pour maintenir la flamme familiale.</p>
+            <p>Ce document servira de base pour un dialogue constructif et respectueux sur la place que chacun peut et souhaite prendre.</p>
+        </div>
+
+        <div class="button-container">
+            <button type="button" id="submitEmailBtn">📧 Envoyer par Email</button>
+            <button type="button" id="downloadPdfBtn">📄 Télécharger en PDF</button>
+        </div>
+        <p class="button-help">
+            Choisissez "Envoyer par Email" pour transmettre directement vos réponses au tiers de confiance,<br>
+            ou "Télécharger en PDF" pour conserver une copie locale.
+        </p>
+    </form>
+
+    <script>
+        const form = document.getElementById('selfAssessmentForm');
+        const submitEmailBtn = document.getElementById('submitEmailBtn');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Gestion des paramètres URL pour les liens personnalisés
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Pré-remplir le nom si fourni
+            const nom = urlParams.get('nom');
+            if (nom) {
+                document.getElementById('nom_prenom').value = decodeURIComponent(nom);
+                document.getElementById('nom_prenom').readOnly = true;
+                document.getElementById('nom_prenom').style.backgroundColor = '#f0f0f0';
+            }
+            
+            // Pré-remplir l'email si fourni
+            const email = urlParams.get('email');
+            if (email) {
+                document.getElementById('email').value = decodeURIComponent(email);
+                document.getElementById('email').readOnly = true;
+                document.getElementById('email').style.backgroundColor = '#f0f0f0';
+            }
+            
+            // Pré-remplir l'email du tiers de confiance si fourni
+            const tiers = urlParams.get('tiers');
+            if (tiers) {
+                document.getElementById('email_tiers').value = decodeURIComponent(tiers);
+            }
+            
+            // Stocker l'identifiant unique pour l'inclure dans les réponses
+            const id = urlParams.get('id');
+            if (id) {
+                // Créer un champ caché pour stocker l'ID
+                const hiddenId = document.createElement('input');
+                hiddenId.type = 'hidden';
+                hiddenId.name = 'identifiant_unique';
+                hiddenId.value = decodeURIComponent(id);
+                form.appendChild(hiddenId);
+            }
+            
+            // Afficher un message si le lien est personnalisé
+            if (nom || email) {
+                const personalizedMsg = document.createElement('div');
+                personalizedMsg.className = 'info-box';
+                personalizedMsg.style.backgroundColor = '#e8f5e9';
+                personalizedMsg.style.borderLeft = '5px solid #4caf50';
+                personalizedMsg.innerHTML = '<strong>✓ Lien personnalisé</strong> : Vos informations ont été pré-remplies. Vérifiez qu\'elles sont correctes avant de continuer.';
+                
+                const firstSection = document.querySelector('.form-section');
+                if (firstSection && firstSection.parentNode) {
+                    firstSection.parentNode.insertBefore(personalizedMsg, firstSection);
+                }
+            }
+        });
+
+        // Fonction pour collecter toutes les données du formulaire
+        function collectFormData() {
+            const formData = new FormData(form);
+            const data = {};
+            
+            // Collecter les champs simples
+            for (let [key, value] of formData.entries()) {
+                if (key === 'role[]') {
+                    if (!data.roles) data.roles = [];
+                    data.roles.push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            return data;
+        }
+
+        // Bouton : Envoyer par Email
+        submitEmailBtn.addEventListener('click', async function() {
+            // Vérifier que le formulaire principal est valide
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            // Vérifier que l'email du tiers de confiance est renseigné
+            const emailTiers = document.getElementById('email_tiers');
+            if (!emailTiers.value || !emailTiers.checkValidity()) {
+                alert('Veuillez renseigner l\'adresse email du tiers de confiance.');
+                emailTiers.focus();
+                return;
+            }
+
+            // Masquer les messages précédents
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Afficher le message de chargement
+            loadingMessage.style.display = 'block';
+            submitEmailBtn.disabled = true;
+            downloadPdfBtn.disabled = true;
+            
+            // Collecter les données
+            const data = collectFormData();
+            const emailRepondant = data.email;
+            const emailTiersValue = emailTiers.value;
+            
+            // Fonction pour envoyer à une adresse
+            async function envoyerEmail(destinataire, copie = false) {
+                const formData = new FormData();
+                formData.append('access_key', 'c3e56da9-1aa5-473a-9c1a-3b56aeb114aa');
+                
+                if (copie) {
+                    formData.append('subject', 'Copie de votre questionnaire d\'auto-positionnement');
+                    formData.append('from_name', 'Gouvernance Familiale - Copie personnelle');
+                } else {
+                    formData.append('subject', 'Nouveau questionnaire d\'auto-positionnement - ' + data.nom_prenom);
+                    formData.append('from_name', 'Formulaire Gouvernance Familiale');
+                }
+                
+                formData.append('email', destinataire);
+                
+                // Ajouter toutes les données
+                for (let key in data) {
+                    if (key === 'roles') {
+                        formData.append('roles', data.roles.join(', '));
+                    } else {
+                        formData.append(key, data[key]);
+                    }
+                }
+                
+                return fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+            }
+            
+            try {
+                // Envoyer simultanément aux deux adresses
+                const [responseTiers, responseRepondant] = await Promise.all([
+                    envoyerEmail(emailTiersValue, false),
+                    envoyerEmail(emailRepondant, true)
+                ]);
+                
+                const resultTiers = await responseTiers.json();
+                const resultRepondant = await responseRepondant.json();
+                
+                loadingMessage.style.display = 'none';
+                
+                if (resultTiers.success && resultRepondant.success) {
+                    form.style.display = 'none';
+                    successMessage.innerHTML = '<h3>✓ Merci !</h3>' +
+                        '<p>Vos réponses ont été envoyées avec succès à :</p>' +
+                        '<ul style="margin-left: 20px;">' +
+                        '<li><strong>Tiers de confiance :</strong> ' + emailTiersValue + '</li>' +
+                        '<li><strong>Votre copie personnelle :</strong> ' + emailRepondant + '</li>' +
+                        '</ul>' +
+                        '<p>Vous serez tenu(e) informé(e) des prochaines étapes.</p>';
+                    successMessage.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (resultTiers.success) {
+                    // Au moins l'envoi au tiers a réussi
+                    form.style.display = 'none';
+                    successMessage.innerHTML = '<h3>✓ Envoi réussi</h3>' +
+                        '<p>Vos réponses ont été envoyées au tiers de confiance (' + emailTiersValue + ').</p>' +
+                        '<p><em>Note : L\'envoi de la copie à votre adresse a échoué, mais vos réponses ont bien été transmises.</em></p>';
+                    successMessage.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    errorMessage.style.display = 'block';
+                    submitEmailBtn.disabled = false;
+                    downloadPdfBtn.disabled = false;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (error) {
+                loadingMessage.style.display = 'none';
+                errorMessage.style.display = 'block';
+                submitEmailBtn.disabled = false;
+                downloadPdfBtn.disabled = false;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                console.error('Erreur:', error);
+            }
+        });
+
+        // Bouton : Télécharger en PDF
+        downloadPdfBtn.addEventListener('click', function() {
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const data = collectFormData();
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            let yPos = 20;
+            const lineHeight = 7;
+            const pageHeight = 280;
+            const margin = 20;
+            
+            // Fonction pour ajouter du texte avec gestion des sauts de page
+            function addText(text, fontSize = 11, isBold = false) {
+                if (yPos > pageHeight) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFontSize(fontSize);
+                doc.setFont(undefined, isBold ? 'bold' : 'normal');
+                
+                const lines = doc.splitTextToSize(text, 170);
+                lines.forEach(line => {
+                    if (yPos > pageHeight) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.text(line, margin, yPos);
+                    yPos += lineHeight;
+                });
+            }
+            
+            // Titre
+            doc.setFontSize(18);
+            doc.setFont(undefined, 'bold');
+            doc.text('Auto-positionnement - Gouvernance Familiale', margin, yPos);
+            yPos += 15;
+            
+            // Informations personnelles
+            addText('INFORMATIONS', 14, true);
+            yPos += 2;
+            addText(`Nom : ${data.nom_prenom || 'Non renseigné'}`);
+            addText(`Email : ${data.email || 'Non renseigné'}`);
+            yPos += 5;
+            
+            // Partie 1 : Centres d'intérêt
+            addText('PARTIE 1 — CENTRES D\'INTÉRÊT', 14, true);
+            yPos += 2;
+            addText(`Stratégie : ${data.interet_strategie || 'Non renseigné'}/5`);
+            addText(`Opérationnel : ${data.interet_operationnel || 'Non renseigné'}/5`);
+            addText(`Contrôle : ${data.interet_controle || 'Non renseigné'}/5`);
+            addText(`Transmission : ${data.interet_transmission || 'Non renseigné'}/5`);
+            addText(`Représentation : ${data.interet_representation || 'Non renseigné'}/5`);
+            yPos += 5;
+            
+            // Partie 2 : Compétences
+            addText('PARTIE 2 — COMPÉTENCES MOBILISABLES', 14, true);
+            yPos += 2;
+            addText(`Finance & Gestion : ${data.comp_finance || 'Non renseigné'}`);
+            addText(`Management & Organisation : ${data.comp_management || 'Non renseigné'}`);
+            addText(`Gouvernance & Droit : ${data.comp_gouvernance || 'Non renseigné'}`);
+            addText(`Relationnel & Communication : ${data.comp_relationnel || 'Non renseigné'}`);
+            addText(`Expertise sectorielle : ${data.comp_sectorielle || 'Non renseigné'}`);
+            addText(`Innovation & Nouvelles technologies : ${data.comp_innovation || 'Non renseigné'}`);
+            yPos += 5;
+            
+            // Partie 3 : Disponibilité
+            addText('PARTIE 3 — DISPONIBILITÉ RÉELLE', 14, true);
+            yPos += 2;
+            addText(`Temps mobilisable : ${data.dispo_temps || 'Non renseigné'}`);
+            addText(`Horizon d'engagement : ${data.dispo_horizon || 'Non renseigné'}`);
+            addText(`Priorité personnelle : ${data.dispo_priorite || 'Non renseigné'}`);
+            yPos += 5;
+            
+            // Partie 4 : Type d'implication
+            addText('PARTIE 4 — TYPE D\'IMPLICATION SOUHAITÉ', 14, true);
+            yPos += 2;
+            if (data.roles && data.roles.length > 0) {
+                data.roles.forEach(role => {
+                    addText(`• ${role}`);
+                });
+            } else {
+                addText('Aucun rôle sélectionné');
+            }
+            
+            // Générer le nom du fichier
+            const fileName = `Auto_positionnement_${data.nom_prenom.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+            
+            // Télécharger le PDF
+            doc.save(fileName);
+            
+            // Message de confirmation
+            alert('Votre questionnaire a été téléchargé en PDF avec succès !');
+        });
+    </script>
+
+</body>
+</html>
